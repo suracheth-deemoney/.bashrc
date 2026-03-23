@@ -92,6 +92,14 @@ alias ll='ls -alF'
 alias la='ls -A'
 alias l='ls -CF'
 
+# Use eza instead of ls if available
+if command -v eza &>/dev/null; then
+    alias ls='eza -l --color=auto --icons --git --group-directories-first --header'
+    alias ll='eza -al --icons --git --group-directories-first --header'
+    alias la='eza -a --icons --group-directories-first'
+    alias l='eza -F --icons --group-directories-first'
+fi
+
 # Add an "alert" alias for long running commands.  Use like so:
 #   sleep 10; alert
 alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
@@ -135,3 +143,9 @@ if command -v zellij &>/dev/null; then
     export ZELLIJ_AUTO_EXIT="true"
     eval "$(zellij setup --generate-auto-start bash)"
 fi
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+complete -C /home/dev/.local/bin/terraform terraform
